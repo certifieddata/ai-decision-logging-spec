@@ -11,6 +11,10 @@ Maintained by [CertifiedData](https://certifieddata.io).
 
 ---
 
+## Direction: open adoption and conformance
+
+The specification remains implementation-agnostic and draft-status as stated above. Encourage independent implementations, public conformance vectors, versioned change proposals and transparent feedback. Agent commerce evidence may reference compatible decision records without requiring a CertifiedData account or changing the scope of the decision logging format. Do not represent this project as a formally adopted industry standard.
+
 ## Stewardship
 
 This specification is maintained by [CertifiedData](https://certifieddata.io), which also operates the reference implementation. CertifiedData developed the format in practice and publishes it as an open specification so that other systems can produce conformant records.
