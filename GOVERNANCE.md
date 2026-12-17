@@ -26,7 +26,7 @@ CertifiedData is the primary maintainer of this specification. CertifiedData is 
 - Releasing new versions (following semver)
 - Ensuring platform-spec alignment with each release
 - Enforcing the code of conduct
-- Maintaining the issue tracker and roadmap
+- Maintaining the issue tracker
 
 ### Contributors
 Anyone who submits an issue, pull request, or participates in discussion is a contributor. Contributions of all kinds are valued — bug reports, schema feedback, implementation reports, editorial improvements.

@@ -46,14 +46,8 @@ genesis: previous_hash = null
 Signature algorithm: Ed25519 (RFC 8032)
 Canonicalization: RFC 8785 JSON Canonicalization Scheme
 
-CertifiedData implementation primitives:
+CertifiedData signing key registry:
 
-decision records        → decision_records table
-public-safe records     → public_decision_log table (redacted; separate public chain)
-chain integrity anchors → log_checkpoints table (periodic signed checkpoints)
-artifact certificates   → certificates table + certificate_transparency_log
-artifact registrations  → artifact_registrations table
-audit-vault archival    → audit_vault_records table (7-year retention)
 signing key registry    → https://certifieddata.io/.well-known/signing-keys.json (live; Ed25519 public keys)
 
 Schemas:

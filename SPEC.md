@@ -83,25 +83,17 @@ This specification does **not** cover:
 
 **Decision record** — a structured log entry capturing a single AI system decision event.
 
-> *CertifiedData implementation mapping:* decision records are stored in the `decision_records` table, with fields including `record_hash`, `previous_hash`, `canonical_payload`, `signature`, and `key_id`. Each record is signed with Ed25519 at write time.
-
 **Audit trail** — an ordered, tamper-evident sequence of decision records covering a defined time period.
 
 **Hash chain** — a sequence of records where each record includes the cryptographic hash of the previous record, making retroactive modification detectable.
 
 **Chain integrity anchor** — a periodic checkpoint record that captures the hash state of the chain at a point in time, enabling partial verification without reprocessing the entire chain. Sometimes called a "checkpoint."
 
-> *CertifiedData implementation mapping:* chain integrity anchors are stored in `log_checkpoints`, which record the latest record hash, record count, and a signed checkpoint payload at configurable intervals.
-
 **Genesis record** — the first record in a hash chain. Its `previous_hash` field is `null`.
 
 **Redacted record** — a decision record in which sensitive input fields have been redacted or summarized for public or regulatory export, while preserving the structural integrity of the chain. In JSON, redacted records carry `"sterilized": true` as a machine-readable flag (see §10.3).
 
-> *CertifiedData implementation mapping:* the `public_decision_log` table stores the public-safe version of each decision record. The `public_payload` field contains the redacted content; `public_hash` and `previous_public_hash` maintain a separate public chain. The original full record remains in `decision_records` for internal verification.
-
 **Artifact certificate** — a signed record attesting to the provenance and integrity of an AI artifact such as a training dataset or model checkpoint.
-
-> *CertifiedData implementation mapping:* artifact certificates are stored in the `certificates` table (with `payload`, `signature`, `signing_key_id`, and `retention_until`). Certificate issuances are appended to `certificate_transparency_log` as an append-only hash-chained public log. Artifact-level registrations (hash, trust level, provenance claims) are stored in `artifact_registrations`. Long-term archival evidence is stored in `audit_vault_records` with a 7-year retention period.
 
 **Deployer** — an organization that operates a high-risk AI system in a production environment. Corresponds to "deployer" in EU AI Act Article 3(4).
 
@@ -207,8 +199,6 @@ The following fields SHOULD be present in decision records for high-risk AI syst
 - **Description:** The `certificate_id` of the certified artifact (e.g., training dataset) associated with this decision. Links this decision record to the artifact certification chain.
 - **Example:** `"233805c1-a1b2-4c3d-8e9f-0a1b2c3d4e5f"`
 
-> *CertifiedData implementation mapping:* maps to `decision_records.certificate_id`, which references the `certificates` table.
-
 ### `operator_id`
 
 - **Type:** string
@@ -221,8 +211,6 @@ The following fields SHOULD be present in decision records for high-risk AI syst
 - **Description:** A human-readable explanation or rationale summary for this decision. SHOULD be concise (1–3 sentences). MAY be redacted or summarized for public records. Supports GDPR Article 22 right to explanation and EU AI Act transparency requirements.
 - **Example:** `"Score within normal seasonal range. No anomalous signals detected."`
 
-> *CertifiedData implementation mapping:* maps to `decision_records.rationale_summary`.
-
 ---
 
 ## 7. Optional Fields
@@ -234,8 +222,6 @@ The following fields MAY be included.
 - **Type:** array of strings
 - **Description:** Structured list of signals or features that contributed to this decision.
 - **Example:** `["seasonality_adjusted", "no_latency_spike", "anomaly_score_0.03"]`
-
-> *CertifiedData implementation mapping:* maps to `decision_records.reason_codes`.
 
 ### `system_id`
 
@@ -287,8 +273,6 @@ If a log store is partitioned (e.g., by day or by session), each segment MAY for
 
 Implementations SHOULD periodically write **chain integrity anchors** (checkpoints) that capture the current tail hash and record count. Anchors allow partial verification of recent records without replaying the full chain from genesis.
 
-> *CertifiedData implementation note:* CertifiedData writes signed `log_checkpoints` records on a configurable schedule. Each checkpoint records `latest_record_hash`, `record_count`, `previous_checkpoint_hash`, and a signed `checkpoint_hash` to prevent anchor tampering.
-
 ---
 
 ## 9. Signatures
@@ -316,8 +300,6 @@ https://{authority}/.well-known/signing-keys.json
 ### 9.4 Key Rotation
 
 Signing keys SHOULD be rotated periodically. All previously issued signatures remain verifiable against the key that signed them. Historical public keys MUST be retained indefinitely with their validity periods documented.
-
-> *CertifiedData implementation mapping:* signing keys are stored in `certificate_signing_keys` with `key_id`, `alg`, and `public_key`. The `key_id` field is written into every signed record so verifiers can look up the correct key.
 
 ---
 
@@ -359,8 +341,6 @@ Public or externally shared exports MAY omit or summarize sensitive fields (`inp
 
 > **Note on terminology:** The `sterilized` field name is a stable, machine-readable flag. In human-readable documentation and regulatory submissions, the preferred term is "redacted record" or "public-safe record." The field name is preserved across spec versions for backward compatibility.
 
-> *CertifiedData implementation mapping:* the `public_decision_log` table stores the public-safe version of each decision. `public_payload` contains the redacted fields. A separate `public_hash` chain runs in parallel to the full-record chain, allowing public chain verification without exposing private record content.
-
 ---
 
 ## 11. Retention Requirements
@@ -389,8 +369,6 @@ Retained logs MUST be available for export within a reasonable timeframe upon re
 ### 11.4 Integrity During Retention
 
 Logs MUST be stored in a manner that preserves hash chain integrity. Any storage system that permits modification of existing records without detection is non-compliant.
-
-> *CertifiedData implementation note:* CertifiedData stores durable archival evidence in `audit_vault_records`, which includes the signed artifact payload, archive provider, archive bucket path, and a `retention_until` timestamp. This table is append-only; records are never updated or deleted within their retention window.
 
 ---
 

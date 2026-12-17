@@ -120,22 +120,11 @@ See [SPEC.md §14](SPEC.md#14-conformance) for full conformance criteria.
 
 ---
 
-## CertifiedData Implementation Mapping
+## Reference Implementation
 
-The following table maps public spec terminology to the CertifiedData reference implementation. This is provided for orientation; the spec is not tied to this implementation.
+A reference implementation is available at https://certifieddata.io. The specification is not tied to any particular implementation.
 
-| Spec concept | CertifiedData primitive |
-|---|---|
-| Decision record | `decision_records` — full signed record with `record_hash`, `previous_hash`, `canonical_payload`, `signature`, `key_id` |
-| Public-safe / redacted record | `public_decision_log` — parallel public chain with `public_payload`, `public_hash`, `previous_public_hash`, `signature` |
-| Chain integrity anchor | `log_checkpoints` — periodic signed anchors capturing tail hash, record count, and `checkpoint_hash` |
-| Artifact certificate | `certificates` — signed payload with `signing_key_id`, `signature`, 7-year `retention_until` |
-| Certificate transparency | `certificate_transparency_log` — append-only hash-chained issuance log |
-| Artifact registration | `artifact_registrations` — artifact hash, trust level, provenance claims, issuer |
-| Audit vault | `audit_vault_records` — durable archival evidence; append-only; 7-year retention |
-| Public key registry | `/.well-known/signing-keys.json` — live; returns all active and rotated Ed25519 keys |
-
-See [SPEC.md §3](SPEC.md#3-terminology) for full terminology definitions and inline implementation notes.
+See [SPEC.md §3](SPEC.md#3-terminology) for terminology definitions.
 
 ---
 
@@ -161,6 +150,7 @@ Issues and pull requests welcome.
 - Schema corrections → use the [Schema feedback](/.github/ISSUE_TEMPLATE/schema-feedback.md) template
 - Spec clarifications → use the [Spec feedback](/.github/ISSUE_TEMPLATE/spec-feedback.md) template
 - Register an implementation → use the [Implementation registration](/.github/ISSUE_TEMPLATE/implementation-registration.md) template
+- Future work and proposals → [GitHub issues](https://github.com/certifieddata/ai-decision-logging-spec/issues)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
