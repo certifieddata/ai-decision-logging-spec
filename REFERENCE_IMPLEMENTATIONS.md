@@ -22,12 +22,9 @@ See [SPEC.md](SPEC.md) §14 for full conformance criteria.
 - **Conformance:** Level 2 (Full)
 - **Verification:** Self-reported; independent audit pending
 - **Notes:** Reference implementation and specification maintainer. Implements:
-  - Ed25519 per-record signing via `certificate_signing_keys` (public keys published at `/.well-known/signing-keys.json`)
-  - Hash-chained `decision_records` with `record_hash`, `previous_hash`, and `canonical_payload`
-  - Parallel public chain in `public_decision_log` for redacted / public-safe record exports
-  - Periodic signed integrity anchors in `log_checkpoints`
-  - Artifact certification via `certificates` and `certificate_transparency_log`
-  - Audit-vault archival in `audit_vault_records` with 7-year retention
+  - Ed25519 per-record signing (public keys published at `/.well-known/signing-keys.json`)
+  - Hash-chained decision records with a parallel public-safe chain
+  - Periodic signed integrity anchors and audit-vault archival
 
 ---
 
@@ -47,7 +44,7 @@ To register your implementation:
 
 ## Conformance Test Suite
 
-A community conformance test suite is planned for v0.2.0. See [ROADMAP.md](ROADMAP.md) for timeline.
+A community conformance test suite is planned; track future work in GitHub issues.
 
 Until then, implementors may use the examples in [examples/](examples/) as reference test vectors.
 
